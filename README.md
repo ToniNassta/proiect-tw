@@ -148,6 +148,29 @@ and an about page, plus a 404 page. Component styles moved to CSS Modules.
 | S8-R7 | README Stage 8 section + AI log                                              | [ai-log/etapa-08.md](https://github.com/ToniNassta/proiect-tw/blob/6fc7ce1d8a356de474b796a49a68d31152242198/ai-log/etapa-08.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | read                              |
 | S8-R8 | commit "Stage 8" pushed                                                      | [link catere toate commit-urile](https://github.com/ToniNassta/proiect-tw/commits/6fc7ce1d8a356de474b796a49a68d31152242198/)                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | commit history                    |
 
+# Stage 9: own backend
+
+json-server is gone. The API is an Express server in `backend/`, with REST
+routes, server side validation and CORS. Data is still kept in memory and
+resets on restart.
+
+# How to run
+
+cd backend & npm install & npm run dev
+cd frontend & npm install & npm run dev
+
+## Tabelul 9.5: Tabelul de verificare al Etapei 9
+
+| ID    | Requirement                                    | Where                                              | How to check                |
+| ----- | ---------------------------------------------- | -------------------------------------------------- | --------------------------- |
+| S9-R1 | npm run dev in backend/ starts the API on 3001 | backend/package.json, backend/src/server.js        | run it, open /health        |
+| S9-R2 | all five routes answer with the right codes    | backend/src/routes/produse.js#L49-L89              | curl commands from README   |
+| S9-R3 | invalid data returns 400 with a clear message  | backend/src/validation.js#L8-L46                   | POST with empty title       |
+| S9-R4 | React app works with json-server removed       | frontend/package.json, frontend/src/api.js#L17-L20 | stop everything but backend |
+| S9-R5 | no CORS errors in the browser console          | backend/src/app.js#L9 (cors)                       | open console                |
+| S9-R6 | README Stage 9 section + AI log                | README.md, ai-log/etapa-09.md                      | read                        |
+| S9-R7 | commit "Stage 9" pushed                        | commit "Stage 9: own backend with Express"         | commit history              |
+
 ## Status
 
 - [x] Stage 1: static mockup
@@ -157,4 +180,5 @@ and an about page, plus a 404 page. Component styles moved to CSS Modules.
 - [x] Stage 5: local state and events
 - [x] Stage 6: data from a mock API
 - [x] Stage 7: form and validation
-- [ ] Stage 9: own backend with Express
+- [x] Stage 9: own backend with Express
+- [ ] Stage 10: MariaDB and full CRUD

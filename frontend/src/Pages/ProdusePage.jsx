@@ -9,8 +9,6 @@ import {
 } from "../api.js";
 import styles from "./ProdusePage.module.css";
 
-// Bara de navigare, antetul si subsolul sunt in Layout.
-// Pagina randeaza doar continutul ei, in <main>, prin <Outlet />.
 export default function ProdusePage() {
   const [produse, setProduse] = useState([]);
   const [loading, setLoading] = useState(true);

@@ -1,8 +1,10 @@
 export const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
+
 export async function fetchProduse() {
   const res = await fetch(`${API_URL}/produseArr`);
   if (!res.ok) {
-    throw new Error(`Eroare server: ${res.status}`);
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error || `Eroare server: ${res.status}`);
   }
   return res.json();
 }
@@ -13,9 +15,10 @@ async function request(path, options = {}) {
     headers: { "Content-Type": "application/json", ...options.headers },
   });
   if (!res.ok) {
-    throw new Error(`Eroare server: ${res.status}`);
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error || `Eroare server: ${res.status}`);
   }
-  // 204 No Content nu are corp
+
   return res.status === 204 ? null : res.json();
 }
 export function fetchProduse2() {
@@ -37,7 +40,3 @@ export function deleteProdus(id) {
 export function fetchProdus(id) {
   return request(`/produseArr/${id}`);
 }
-
-// Etapa 8 (termen 26.11 ora 22:00):
-//   [lipsă] S8-R2: Un click pe un element deschide pagina lui de detaliu, cu datele corecte.
-//       motiv: adresa /produse/3, asteptat /produseArr/3 (verificat pe test pe commit 4bccf56 (stage8-2))
