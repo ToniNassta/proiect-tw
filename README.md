@@ -161,15 +161,15 @@ cd frontend & npm install & npm run dev
 
 ## Tabelul 9.5: Tabelul de verificare al Etapei 9
 
-| ID    | Requirement                                    | Where                                              | How to check                |
-| ----- | ---------------------------------------------- | -------------------------------------------------- | --------------------------- |
-| S9-R1 | npm run dev in backend/ starts the API on 3001 | backend/package.json, backend/src/server.js        | run it, open /health        |
-| S9-R2 | all five routes answer with the right codes    | backend/src/routes/produse.js#L49-L89              | curl commands from README   |
-| S9-R3 | invalid data returns 400 with a clear message  | backend/src/validation.js#L8-L46                   | POST with empty title       |
-| S9-R4 | React app works with json-server removed       | frontend/package.json, frontend/src/api.js#L17-L20 | stop everything but backend |
-| S9-R5 | no CORS errors in the browser console          | backend/src/app.js#L9 (cors)                       | open console                |
-| S9-R6 | README Stage 9 section + AI log                | README.md, ai-log/etapa-09.md                      | read                        |
-| S9-R7 | commit "Stage 9" pushed                        | commit "Stage 9: own backend with Express"         | commit history              |
+| ID    | Requirement                                    | Where                                                                                                                                                                                                                                                                          | How to check                |
+| ----- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
+| S9-R1 | npm run dev in backend/ starts the API on 3001 | [backend/package.json](https://github.com/ToniNassta/proiect-tw/blob/6eac3985e74b446c57063f724e9a458de1f89199/backend/package.json), [backend/src/server.js](https://github.com/ToniNassta/proiect-tw/blob/6eac3985e74b446c57063f724e9a458de1f89199/backend/src/server.js)     | run it, open /health        |
+| S9-R2 | all five routes answer with the right codes    | [backend/src/routes/produse.js#L35-L89](https://github.com/ToniNassta/proiect-tw/blob/master/backend/src/routes/produse.js#L35-L89)                                                                                                                                            | curl commands from README   |
+| S9-R3 | invalid data returns 400 with a clear message  | [backend/src/validation.js#L12-L22](https://github.com/ToniNassta/proiect-tw/blob/master/backend/src/validation.js#L12-L22)                                                                                                                                                    | POST with empty title       |
+| S9-R4 | React app works with json-server removed       | [frontend/package.json](https://github.com/ToniNassta/proiect-tw/blob/6eac3985e74b446c57063f724e9a458de1f89199/frontend/package.json), [frontend/src/api.js#L1](https://github.com/ToniNassta/proiect-tw/blob/6eac3985e74b446c57063f724e9a458de1f89199/frontend/src/api.js#L1) | stop everything but backend |
+| S9-R5 | no CORS errors in the browser console          | [backend/src/app.js#L9(cors)](https://github.com/ToniNassta/proiect-tw/blob/6eac3985e74b446c57063f724e9a458de1f89199/backend/src/app.js#L9)                                                                                                                                    | open console                |
+| S9-R6 | README Stage 9 section + AI log                | ai-log/etapa-09.md                                                                                                                                                                                                                                                             | read                        |
+| S9-R7 | commit "Stage 9" pushed                        | link catre toate commit-urile                                                                                                                                                                                                                                                  | commit history              |
 
 ## Status
 

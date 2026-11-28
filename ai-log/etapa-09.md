@@ -14,7 +14,7 @@ In acesta conversatie cu agentul AI am avut mai multe cerinte cum ar fi:
 2. Ajutor cu creearea fisierelor
 3. Corecturi la adaptarea pasilor in proeictul meu si ajutor la corectari reevaluari la ce era gresit
 4. Ajutor la rularea comenzilor de verificare in cmd si verificarea acestora
-5. Scrierea tablului din README in format .md
+5. Scrierea tablului din README in format .md si conpletarea acestuia
 6. Erori de la rularea serverului
 
 ## Key requests
@@ -43,10 +43,10 @@ Changed or rejected:
    Got: comenzile scrise in format corect pentru rularea in cmd, alte explicatii, explicatii in legatura cu unde se pot rula comenzile si ce greseam. De asemena am trimis unele comenzi pentru verificare.
    Changed or rejected: am folosit toat comenzile date de el mai putin una, la alta ma facut modificare si am extras de feicare data din raspunsurile lui ce era necesar
 
-5. Scrierea tablului din README in format .md
+5. Scrierea tablului din README in format .md si conpletarea acestuia
    Asked: screirea tablului in format md
    Got: tabelul scris in format md (prima oara cu link-uri care repo si dupa o alta cerere in fomartul fara link-uri catre repo)
-   Changed or rejected:am pastrat variatna fara link-uri catre repo
+   Changed or rejected:am pastrat variatna fara link-uri catre repo cu penutia coloana completat fara link-uri doar cu meniune fisirului si a linilor de cod
 
 6. Erori de la rularea serverului
    Asked: i-am trimit o eroare care imi aparea cand incerca sa pornesc serverul
