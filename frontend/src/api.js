@@ -40,3 +40,7 @@ export function deleteProdus(id) {
 export function fetchProdus(id) {
   return request(`/produseArr/${id}`);
 }
+
+export function fetchCategorii() {
+  return request("/categorii");
+}

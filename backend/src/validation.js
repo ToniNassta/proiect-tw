@@ -39,7 +39,16 @@ export function valideazaProdus(body, { partial = false } = {}) {
       date.statusInStoc = body.statusInStoc;
     }
   } else if (!partial) {
-    date.statusInStoc = false;
+    date.statusInStoc = true;
+  }
+
+  if (!partial || body.categorie_id !== undefined) {
+    const c = body.categorie_id ?? null;
+    if (c !== null && (!Number.isInteger(c) || c <= 0)) {
+      erori.push("categorie_id trebuie să fie un id valid sau null");
+    } else {
+      date.categorie_id = c;
+    }
   }
 
   return { erori, date };

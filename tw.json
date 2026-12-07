@@ -2,5 +2,6 @@
   "resource": "produseArr",
   "title": "numeProdus",
   "done": "statusInStoc",
-  "sample": { "statusCerere": "mare" }
+  "sample": { "statusCerere": "mare", "categorie_id": 1 },
+  "categories": "categorii"
 }

@@ -6,6 +6,7 @@ import {
   fetchProduse,
   createProdus,
   updateProdus,
+  fetchCategorii,
 } from "../api.js";
 import styles from "./ProdusePage.module.css";
 
@@ -13,13 +14,20 @@ export default function ProdusePage() {
   const [produse, setProduse] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [categorii, setCategorii] = useState([]);
 
   useEffect(() => {
     let ignore = false;
     async function load() {
       try {
-        const data = await fetchProduse();
-        if (!ignore) setProduse(data);
+        const [dateProduse, dateCategorii] = await Promise.all([
+          fetchProduse(),
+          fetchCategorii(),
+        ]);
+        if (!ignore) {
+          setProduse(dateProduse);
+          setCategorii(dateCategorii);
+        }
       } catch (err) {
         if (!ignore) setError(err.message);
       } finally {
@@ -193,7 +201,7 @@ export default function ProdusePage() {
       <div className={styles.grid}>
         <section className={`panel ${styles["form-panel"]}`}>
           <h2>Adaugă produs</h2>
-          <ProduseForm onAdd={handleAdd} />
+          <ProduseForm categorii={categorii} onSubmit={handleAdd} />
         </section>
 
         <section className="panel">

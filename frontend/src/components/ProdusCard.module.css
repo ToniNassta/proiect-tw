@@ -28,11 +28,10 @@
 .card-sus input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  margin: 0;
+  margin: 0 0 0 auto; /* împinge bifa la dreapta; badge-ul și categoria rămân în stânga */
   accent-color: var(--accent);
   cursor: pointer;
 }
-
 .card h3 {
   font-size: 1rem;
   font-weight: 600;
@@ -81,5 +80,15 @@
 
 .done .title {
   text-decoration: line-through;
+  color: var(--muted);
+}
+
+.categorie {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.75rem;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   color: var(--muted);
 }

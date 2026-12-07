@@ -16,6 +16,9 @@ function ProdusCard({ produs, onToggle, onDelete }) {
           <span className={`badge badge-${produs.statusCerere}`}>
             {ETICHETE_CERERE[produs.statusCerere]}
           </span>
+          {produs.categorie_nume && (
+            <span className={styles.categorie}>{produs.categorie_nume}</span>
+          )}
           <input
             type="checkbox"
             checked={!produs.statusInStoc}

@@ -3,12 +3,27 @@ import { CERERE, CERERE_IMPLICITA, DENUMIRE_MAX } from "../constants.js";
 import styles from "./ProduseForm.module.css";
 
 // Formular controlat: state-ul React este sursa de adevăr pentru câmpuri
-export default function ProduseForm({ onAdd }) {
-  const [numeProdus, setNumeProdus] = useState("");
-  const [cerere, setCerere] = useState(CERERE_IMPLICITA);
-  const [inStoc, setInStoc] = useState(true);
+const GOL = {
+  numeProdus: "",
+  statusCerere: "medie",
+  categorie_id: null,
+  statusInStoc: true,
+};
+
+export default function ProduseForm({
+  onSubmit,
+  categorii = [],
+  initial = GOL,
+  submitLabel = "Adaugă",
+  resetDupaSalvare = true,
+  arataStatus = false,
+}) {
+  const [numeProdus, setNumeProdus] = useState(initial.numeProdus);
+  const [cerere, setCerere] = useState(initial.statusCerere);
+  const [inStoc, setInStoc] = useState(initial.statusInStoc);
   const [eroare, setEroare] = useState("");
   const [trimite, setTrimite] = useState(false);
+  const [categorieId, setCategorieId] = useState(initial.categorie_id);
 
   function valideaza() {
     const n = numeProdus.trim();
@@ -28,14 +43,18 @@ export default function ProduseForm({ onAdd }) {
     setEroare("");
     setTrimite(true);
     try {
-      await onAdd({
+      await onSubmit({
         numeProdus: numeProdus.trim(),
         statusCerere: cerere, // aceeași cheie ca în datele existente
+        categorie_id: categorieId,
         statusInStoc: inStoc,
       });
-      setNumeProdus("");
-      setCerere(CERERE_IMPLICITA);
-      setInStoc(true);
+      if (resetDupaSalvare) {
+        setNumeProdus(GOL.numeProdus);
+        setCerere(GOL.statusCerere);
+        setInStoc(GOL.statusInStoc);
+        setCategorieId(GOL.categorie_id);
+      }
     } catch (err) {
       setEroare(err.message);
     } finally {
@@ -79,14 +98,37 @@ export default function ProduseForm({ onAdd }) {
         </select>
       </label>
 
-      <label className={styles["form-check"]}>
-        <input
-          type="checkbox"
-          checked={inStoc}
-          onChange={(e) => setInStoc(e.target.checked)}
-          data-testid="form-stoc"
-        />
-        În stoc
+      {arataStatus && (
+        <label className={styles["form-check"]}>
+          <input
+            type="checkbox"
+            checked={inStoc}
+            onChange={(e) => setInStoc(e.target.checked)}
+            data-testid="form-stoc"
+          />
+          În stoc
+        </label>
+      )}
+
+      <label className={styles["form-camp"]}>
+        Categorie
+        {/* valorile din select sunt text; se convertesc înapoi în număr sau null */}
+        <select
+          value={categorieId ?? ""}
+          onChange={(e) =>
+            setCategorieId(
+              e.target.value === "" ? null : Number(e.target.value),
+            )
+          }
+          data-testid="form-categorie_id"
+        >
+          <option value="">Fără categorie</option>
+          {categorii.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.nume}
+            </option>
+          ))}
+        </select>
       </label>
 
       {/* clasele globale (error, btn) raman scrise ca text */}
@@ -102,7 +144,7 @@ export default function ProduseForm({ onAdd }) {
         disabled={trimite}
         data-testid="form-submit"
       >
-        {trimite ? "Se salvează..." : "Adaugă"}
+        {trimite ? "Se salvează..." : submitLabel}
       </button>
     </form>
   );
