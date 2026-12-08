@@ -171,6 +171,27 @@ cd frontend & npm install & npm run dev
 | S9-R6 | README Stage 9 section + AI log                | [ai-log/etapa-09.md](https://github.com/ToniNassta/proiect-tw/blob/bbeeaa9e1b45a14a1ba400701806bbbaec75d9e7/ai-log/etapa-09.md)                                                                                                                                                | read                        |
 | S9-R7 | commit "Stage 9" pushed                        | [link catre toate commit-urile](https://github.com/ToniNassta/proiect-tw/commits/master/)                                                                                                                                                                                      | commit history              |
 
+## Stage 10: MariaDB and full CRUD
+
+MariaDB runs in Docker. Data lives in three tables, with foreign keys,
+parameterized queries and a JOIN that brings the category name with every
+task. Editing is done on the detail page.
+cp .env.example .env
+docker compose up -d
+
+**Tabelul 10.5: Ce face programul de verificare, pe cerințe**
+
+| Cerința    | Ce face programul                                                                                                                           |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **S10-R1** | tabelele și cheile străine, citite din baza pornită (`SHOW TABLES`, `information_schema`)                                                   |
+| **S10-R2** | un element adăugat prin API trebuie să existe și după repornirea serverului                                                                 |
+| **S10-R3** | `GET /categorii` (cheia `categories` din `tw.json`) dă numele categoriilor; elementele din listă trebuie să conțină unul dintre aceste nume |
+| **S10-R4** | testele din Etapa 7, plus editarea și ștergerea din pagina de detaliu (`detail-edit`, `detail-delete`)                                      |
+| **S10-R5** | un titlu cu ghilimele, punct și virgulă și `DROP TABLE` se salvează și se citește intact; `GET /tasks/1 OR 1=1` nu întoarce 200             |
+| **S10-R7** | `docker compose down -v`, apoi `up -d`: datele adăugate dispar, iar datele din `schema.sql` revin                                           |
+
+Cerința S10-R6 se verifică din cod, ca până acum.
+
 ## Status
 
 - [x] Stage 1: static mockup
@@ -181,4 +202,5 @@ cd frontend & npm install & npm run dev
 - [x] Stage 6: data from a mock API
 - [x] Stage 7: form and validation
 - [x] Stage 9: own backend with Express
-- [ ] Stage 10: MariaDB and full CRUD
+- [x] Stage 10: MariaDB and full CRUD
+- [ ] Stage 11: authentication with JWT
