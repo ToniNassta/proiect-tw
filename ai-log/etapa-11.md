@@ -6,7 +6,7 @@ Claude
 
 ## Conversations
 
-[LINK_CONVERSATIE](https://claude.ai/share/5d2c3ba5-1d43-453b-9d6d-40af32e2ccf0)
+[Conversatia cu Claude](https://claude.ai/share/5d2c3ba5-1d43-453b-9d6d-40af32e2ccf0)
 
 In aceasta conversatie cu agentul AI am avut mai multe cerinte, cum ar fi:
 
@@ -19,6 +19,7 @@ In aceasta conversatie cu agentul AI am avut mai multe cerinte, cum ar fi:
 7. Intrebari despre git, .gitignore si node_modules
 8. Scrierea tabelului de verificare din README in format md
 9. Scrierea acestui jurnal AI
+10. Verificarea paginii de autentificare in browser
 
 ## Key requests
 
@@ -66,3 +67,8 @@ Got: tabelul adaptat pentru proiectul meu, cu link-uri si numere de linie
 
 Asked: sa scrie jurnalul AI pentru etapa 11 dupa formatul jurnalului din etapa 10
 Got: acest fisier
+
+10. Verificarea paginii de autentificare in browser
+
+Asked: i-am trimis captura paginii /login, unde formularul aparea fara stiluri (campurile pe un singur rand)
+Got: explicatia ca pagina functioneaza, dar fisierul AuthForm.module.css era gol sau nesalvat, continutul corect al fisierului si ce trebuie verificat (numele si locul fisierului)
