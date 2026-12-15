@@ -4,25 +4,22 @@ import { parseId, valideazaProdus } from "../validation.js";
 
 const router = Router();
 
-// Etapa 10: utilizator demo fix. În Etapa 11 este înlocuit cu id-ul din token.
-const DEMO_USER_ID = 1;
-
-// JOIN cu categorii, ca răspunsul să conțină și numele categoriei
-const SELECT_PRODUS = `
-  SELECT prod.id, prod.numeProdus, prod.statusInStoc, prod.statusCerere, prod.categorie_id,
-         c.nume AS categorie_nume, prod.created_at
-  FROM produse prod
-  LEFT JOIN categorii c ON c.id = prod.categorie_id
-`;
+// Regula de proprietate: fiecare interogare filtrează după req.user.id,
+// adică după id-ul din token, niciodată după un id trimis de client.
 
 // MariaDB întoarce BOOLEAN ca 0 sau 1
 function mapProduse(row) {
   return { ...row, statusInStoc: Boolean(row.statusInStoc) };
 }
 
+// JOIN cu categorii, ca răspunsul să conțină și numele categoriei
 async function getProdus(id, userId) {
   const [rows] = await pool.query(
-    `${SELECT_PRODUS} WHERE prod.id = ? AND prod.user_id = ?`,
+    `SELECT prod.id, prod.numeProdus, prod.statusInStoc, prod.statusCerere, prod.categorie_id,
+            c.nume AS categorie_nume, prod.created_at
+     FROM produse prod
+     LEFT JOIN categorii c ON c.id = prod.categorie_id
+     WHERE prod.id = ? AND prod.user_id = ?`,
     [id, userId],
   );
   return rows.length ? mapProduse(rows[0]) : null;
@@ -35,7 +32,7 @@ async function loadProdus(req, res) {
     res.status(400).json({ error: "Id invalid" });
     return null;
   }
-  const produs = await getProdus(id, DEMO_USER_ID);
+  const produs = await getProdus(id, req.user.id);
   if (!produs) {
     res.status(404).json({ error: "Produsul nu există" });
     return null;
@@ -46,8 +43,13 @@ async function loadProdus(req, res) {
 // GET /produseArr
 router.get("/", async (req, res) => {
   const [rows] = await pool.query(
-    `${SELECT_PRODUS} WHERE prod.user_id = ? ORDER BY prod.statusInStoc ASC, prod.created_at DESC, prod.id DESC`,
-    [DEMO_USER_ID],
+    `SELECT prod.id, prod.numeProdus, prod.statusInStoc, prod.statusCerere, prod.categorie_id,
+            c.nume AS categorie_nume, prod.created_at
+     FROM produse prod
+     LEFT JOIN categorii c ON c.id = prod.categorie_id
+     WHERE prod.user_id = ?
+     ORDER BY prod.statusInStoc ASC, prod.created_at DESC, prod.id DESC`,
+    [req.user.id],
   );
   res.json(rows.map(mapProduse));
 });
@@ -69,14 +71,14 @@ router.post("/", async (req, res) => {
     `INSERT INTO produse (user_id, categorie_id, numeProdus, statusInStoc, statusCerere)
      VALUES (?, ?, ?, ?, ?)`,
     [
-      DEMO_USER_ID,
+      req.user.id,
       date.categorie_id,
       date.numeProdus,
       date.statusInStoc,
       date.statusCerere,
     ],
   );
-  res.status(201).json(await getProdus(result.insertId, DEMO_USER_ID));
+  res.status(201).json(await getProdus(result.insertId, req.user.id));
 });
 
 // PATCH /produseArr/:id (modificare parțială)
@@ -89,18 +91,28 @@ router.patch("/:id", async (req, res) => {
     return res.status(400).json({ error: erori.join("; ") });
   }
 
-  const coloane = Object.keys(date); // doar câmpurile acceptate de valideazaProdus
-  if (coloane.length === 0) {
+  if (Object.keys(date).length === 0) {
     return res.status(400).json({ error: "Nimic de actualizat" });
   }
 
-  const set = coloane.map((col) => `${col} = ?`).join(", ");
-  await pool.query(`UPDATE produse SET ${set} WHERE id = ? AND user_id = ?`, [
-    ...coloane.map((col) => date[col]),
-    produs.id,
-    DEMO_USER_ID,
-  ]);
-  res.json(await getProdus(produs.id, DEMO_USER_ID));
+  // Valorile vechi, peste care se pun doar câmpurile validate
+  const nou = { ...produs, ...date };
+
+  // SQL fix, fără ${}: toate valorile trec prin ?
+  await pool.query(
+    `UPDATE produse
+     SET numeProdus = ?, statusInStoc = ?, statusCerere = ?, categorie_id = ?
+     WHERE id = ? AND user_id = ?`,
+    [
+      nou.numeProdus,
+      nou.statusInStoc,
+      nou.statusCerere,
+      nou.categorie_id,
+      produs.id,
+      req.user.id,
+    ],
+  );
+  res.json(await getProdus(produs.id, req.user.id));
 });
 
 // DELETE /produseArr/:id
@@ -109,7 +121,7 @@ router.delete("/:id", async (req, res) => {
   if (!produs) return;
   await pool.query("DELETE FROM produse WHERE id = ? AND user_id = ?", [
     produs.id,
-    DEMO_USER_ID,
+    req.user.id,
   ]);
   res.status(204).end();
 });

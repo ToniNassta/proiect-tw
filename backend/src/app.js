@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import produseRouter from "./routes/produse.js";
 import categoriiRouter from "./routes/categorii.js";
+import authRouter from "./routes/auth.js";
+import { requireAuth } from "./middleware/auth.js";
 
 const app = express();
 
@@ -16,7 +18,11 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.use("/produseArr", produseRouter);
+// Rutele publice de autentificare: /auth/register, /auth/login, /auth/me
+app.use("/auth", authRouter);
+
+// Tot ce e sub /produseArr cere un token valid
+app.use("/produseArr", requireAuth, produseRouter);
 app.use("/categorii", categoriiRouter);
 
 // Rută necunoscută
@@ -26,6 +32,7 @@ app.use((req, res) => {
 
 // Tratare centralizată a erorilor (Express 5 trimite aici și erorile async)
 app.use((err, req, res, next) => {
+  // Cheie străină invalidă, de exemplu categorie_id inexistent
   if (err.code === "ER_NO_REFERENCED_ROW_2") {
     return res.status(400).json({ error: "Categoria nu există" });
   }

@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import Logo from "./Logo";
+import { useAuth } from "../auth/AuthContext.jsx";
 import styles from "./Layout.module.css";
-import { Link } from "react-router-dom";
 
 function temaInitiala() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -17,11 +17,18 @@ function navClass({ isActive }) {
 
 function Layout() {
   const [tema, setTema] = useState(temaInitiala);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   function handleTema() {
     const noua = tema === "dark" ? "light" : "dark";
     setTema(noua);
     document.documentElement.dataset.theme = noua;
+  }
+
+  function handleLogout() {
+    logout();
+    navigate("/login");
   }
 
   return (
@@ -38,28 +45,56 @@ function Layout() {
           aria-label="Navigare principala"
           data-testid="nav"
         >
-          <NavLink to="/" end className={navClass}>
-            Produse
-          </NavLink>
+          {user && (
+            <NavLink to="/" end className={navClass}>
+              Produse
+            </NavLink>
+          )}
           <NavLink to="/despre" className={navClass}>
             Despre
           </NavLink>
+
+          {user ? (
+            <>
+              <span className={styles.user}>{user.nume}</span>
+              <button
+                className={styles.logout}
+                onClick={handleLogout}
+                data-testid="logout"
+              >
+                Ieșire
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" className={navClass}>
+                Autentificare
+              </NavLink>
+              <NavLink to="/register" className={navClass}>
+                Cont nou
+              </NavLink>
+            </>
+          )}
         </nav>
 
-        <p className={styles["nav-titlu"]}>Categorii</p>
-        <nav
-          className={`${styles.nav} ${styles.categorii}`}
-          aria-label="Categorii"
-        >
-          <Link to="/" className={styles.link}>
-            <span className="punct punct-accent" aria-hidden="true"></span>
-            Electrocasnice
-          </Link>
-          <Link to="/" className={styles.link}>
-            <span className="punct" aria-hidden="true"></span>
-            Bucatarie
-          </Link>
-        </nav>
+        {user && (
+          <>
+            <p className={styles["nav-titlu"]}>Categorii</p>
+            <nav
+              className={`${styles.nav} ${styles.categorii}`}
+              aria-label="Categorii"
+            >
+              <Link to="/" className={styles.link}>
+                <span className="punct punct-accent" aria-hidden="true"></span>
+                Electrocasnice
+              </Link>
+              <Link to="/" className={styles.link}>
+                <span className="punct" aria-hidden="true"></span>
+                Bucatarie
+              </Link>
+            </nav>
+          </>
+        )}
 
         <button
           className={styles["theme-toggle"]}

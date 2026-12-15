@@ -8,6 +8,17 @@ campurile: id, numeProdus, statusInStoc, statusCerere.
 
 ## Stage 1 : HTML and CSSStage 1: static mockup with HTML and CSS
 
+## AI usage
+
+In conversatia unu am aboradat mai multe teme folosind inteligenta artificiala:
+
+- Am preluat textul pentru etichete si denumiri de produse
+- Am corectat cod HTML
+- Am creat borduri
+- Am corectat cod CSS
+- Am intrebat despre linii de cod pe care nu le intelegeam
+  Crearea de permalink-uri si altfe lucruri referitoarea la README si etapa-01.md
+
 AI usage:[Etapa 01](https://github.com/ToniNassta/proiect-tw/blob/4cb4dc9ed635cb2d0acd50a20ffebe96d5d6aa8b/ai-log/etapa-01.md)
 
 Tabelul cu cerintele
@@ -192,6 +203,25 @@ docker compose up -d
 
 Cerința S10-R6 se verifică din cod, ca până acum.
 
+## Stage 11: authentication
+
+Register and login with hashed passwords and JWT. Every task belongs to a
+user, and the user id always comes from the token, never from the request
+body. Demo accounts: ana@electronics.local and bogdan@electronics.local,
+password parola123.
+
+| ID     | Requirement                                                             | Where (permalink)                                                                                                                                                                                    | How to check                         |
+| ------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| S11-R1 | register creates an account; password stored only as a bcrypt hash      | [routes/auth.js#L27-L56](https://github.com/ToniNassta/proiect-tw/blob/master/backend/src/routes/auth.js#L27-L56)                                                                                    | SELECT parola_hash FROM users        |
+| S11-R2 | wrong login returns 401 with a message that does not say what was wrong | [routes/auth.js#L59-L76](https://github.com/ToniNassta/proiect-tw/blob/master/backend/src/routes/auth.js#L59-L76)                                                                                    | wrong password, unknown email        |
+| S11-R3 | protected route returns 401 without token                               | [app.js#L25](https://github.com/ToniNassta/proiect-tw/blob/master/backend/src/app.js#L25), [middleware/auth.js](https://github.com/ToniNassta/proiect-tw/blob/master/backend/src/middleware/auth.js) | curl without header                  |
+| S11-R4 | two users see different lists                                           | [routes/produse.js (req.user.id)](https://github.com/ToniNassta/proiect-tw/blob/master/backend/src/routes/produse.js)                                                                                | log in as Ana, then Bogdan           |
+| S11-R5 | another user's item gives 404 on read, update and delete                | [routes/produse.js#L29-L41 (loadProdus)](https://github.com/ToniNassta/proiect-tw/blob/master/backend/src/routes/produse.js#L29-L41)                                                                 | curl with Ana's token on Bogdan's id |
+| S11-R6 | user_id comes only from req.user.id                                     | [routes/produse.js](https://github.com/ToniNassta/proiect-tw/blob/master/backend/src/routes/produse.js)                                                                                              | search for DEMO_USER_ID              |
+| S11-R7 | refresh keeps the session, logout closes it                             | [AuthContext.jsx#L12-L26](https://github.com/ToniNassta/proiect-tw/blob/master/frontend/src/auth/AuthContext.jsx#L12-L26)                                                                            | refresh, then Ieșire                 |
+| S11-R8 | README Stage 11 section + AI log                                        | [README.md](https://github.com/ToniNassta/proiect-tw/blob/master/README.md), [ai-log/etapa-11.md](https://github.com/ToniNassta/proiect-tw/blob/master/ai-log/etapa-11.md)                           | read                                 |
+| S11-R9 | commit "Stage 11" pushed                                                | [link to the commits](https://github.com/ToniNassta/proiect-tw/commits/master/)                                                                                                                      | commit history                       |
+
 ## Status
 
 - [x] Stage 1: static mockup
@@ -203,4 +233,5 @@ Cerința S10-R6 se verifică din cod, ca până acum.
 - [x] Stage 7: form and validation
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
-- [ ] Stage 11: authentication with JWT
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose
